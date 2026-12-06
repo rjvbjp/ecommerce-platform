@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="UserService.API/UserService.API.csproj" />
+  <Project Path="UserService.Core/UserService.Core.csproj" />
+  <Project Path="UserService.Infrastructure/UserService.Infrastructure.csproj" />
+</Solution>
