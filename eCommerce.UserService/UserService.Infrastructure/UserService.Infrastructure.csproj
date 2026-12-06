@@ -5,9 +5,19 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
-    
+
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.100" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
+    <PackageReference Include="Npgsql" Version="10.0.0" />
+  </ItemGroup>
  <ItemGroup>
     <ProjectReference Include="..\UserService.Core\UserService.Core.csproj" />
   </ItemGroup>
+ <ItemGroup>
+   <Folder Include="DbContext\" />
+   <Folder Include="Repositories\" />
+ </ItemGroup>
 
 </Project>
