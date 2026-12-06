@@ -1,6 +1,12 @@
+using UserService.Infrastructure;
+using UserService.Core;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+
+builder.Services.AddInfrastructure();
+builder.Services.AddCore();
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
