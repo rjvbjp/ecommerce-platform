@@ -12,14 +12,25 @@ public interface IUsersRepository
     /// </summary>
     /// <param name="user"></param>
     /// <returns></returns>
-    Task<ApplicationUser?> AddUser(ApplicationUser user);
-
+    Task<bool> CreateUser(ApplicationUser user);
+    /// <summary>
+    /// Method to update a user to the data store and return the Updated user
+    /// </summary>
+    /// <param name="user"></param>
+    /// <returns></returns>
+    Task<bool> UpdateUser(ApplicationUser user);
+    /// <summary>
+    /// Method to retrieve a user from the data store by their email
+    /// </summary>
+    /// <param name="user"></param>
+    /// <returns></returns>
+    Task<ApplicationUser?> GetUserByEmail(string email);
 
     /// <summary>
-    /// Method to retrieve existing user by their email and password
+    /// Method to retrieve  users from the data store
     /// </summary>
-    /// <param name="email"></param>
-    /// <param name="password"></param>
     /// <returns></returns>
-    Task<ApplicationUser?> GetUserByEmailAndPassword(string? email, string? password);
+    Task<IEnumerable<ApplicationUser>> GetUsers();
+
+
 }

@@ -6,11 +6,13 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 	<ItemGroup>
+		<PackageReference Include="AutoMapper" Version="17.0.0" />
 		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
 	</ItemGroup>
 	<ItemGroup>
-	  <Folder Include="DTO\" />
 	  <Folder Include="Entities\" />
+	  <Folder Include="ServiceContracts\" />
+	  <Folder Include="Services\" />
 	  <Folder Include="RepositoryContracts\" />
 	</ItemGroup>
 </Project>
