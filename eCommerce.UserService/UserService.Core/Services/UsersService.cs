@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Microsoft.Extensions.Logging;
 using UserService.Core.DTO;
 using UserService.Core.Entities;
 using UserService.Core.RepositoryContracts;
@@ -10,10 +11,12 @@ public class UsersService : IUsersService
 {
     private readonly IUsersRepository _usersRepository;
     private readonly IMapper _mapper;
-    public UsersService(IUsersRepository usersRepository, IMapper mapper)
+    private readonly ILogger<UsersService> _logger;
+    public UsersService(IUsersRepository usersRepository, IMapper mapper, ILogger<UsersService> logger)
     {
         _usersRepository = usersRepository;
         _mapper = mapper;
+        _logger = logger;
     }
     public async Task<UserResponse?> GetUserByEmail(string email)
     {
@@ -21,6 +24,7 @@ public class UsersService : IUsersService
 
         if (user == null)
         {
+            _logger.LogWarning("User not found for email: {Email}", email);
             return null;
         }
 
@@ -29,7 +33,7 @@ public class UsersService : IUsersService
 
     public async Task<bool> CreateUser(UserRequest registerRequest)
     {
-        // Create a new ApplicationUser object from RegisterRequest
+        _logger.LogInformation("Creating user with email: {Email}", registerRequest.Email);
         
         ApplicationUser user = _mapper.Map<ApplicationUser>(registerRequest);
 
