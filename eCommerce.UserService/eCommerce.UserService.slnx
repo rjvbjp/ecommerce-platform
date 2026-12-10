@@ -1,4 +1,9 @@
 <Solution>
+  <Folder Name="/UnitTests/">
+    <Project Path="UserService.API.IntegrationTest/UserService.API.IntegrationTest.csproj" Id="97e31f37-73e6-4881-9b1a-4658f7b20ce6" />
+    <Project Path="UserService.Core.Test/UserService.Core.Test.csproj" Id="6d148e3e-f623-4052-bd11-a81b79e64175" />
+    <Project Path="UserService.Infrastructure.UnitTest/UserService.Infrastructure.UnitTest.csproj" Id="e1895f70-dc2d-4edc-868f-519a61e44a5b" />
+  </Folder>
   <Project Path="UserService.API/UserService.API.csproj" />
   <Project Path="UserService.Core/UserService.Core.csproj" />
   <Project Path="UserService.Infrastructure/UserService.Infrastructure.csproj" />

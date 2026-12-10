@@ -8,7 +8,7 @@ public class ApplicationUserMappingProfile : Profile
 {
     public ApplicationUserMappingProfile()
     {
-        CreateMap<UserRequest, ApplicationUser>();
+        CreateMap<UserRequest, ApplicationUser>().ForMember(dest => dest.PasswordHash, opt => opt.Ignore());
         CreateMap<ApplicationUser, UserResponse>();
     }
 }

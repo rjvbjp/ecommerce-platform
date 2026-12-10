@@ -12,11 +12,13 @@ public class UsersService : IUsersService
     private readonly IUsersRepository _usersRepository;
     private readonly IMapper _mapper;
     private readonly ILogger<UsersService> _logger;
-    public UsersService(IUsersRepository usersRepository, IMapper mapper, ILogger<UsersService> logger)
+    private readonly ISecurityService _securityService;
+    public UsersService(IUsersRepository usersRepository, IMapper mapper, ISecurityService securityService, ILogger<UsersService> logger)
     {
         _usersRepository = usersRepository;
         _mapper = mapper;
         _logger = logger;
+        _securityService = securityService;
     }
     public async Task<UserResponse?> GetUserByEmail(string email)
     {
@@ -34,8 +36,8 @@ public class UsersService : IUsersService
     public async Task<bool> CreateUser(UserRequest registerRequest)
     {
         _logger.LogInformation("Creating user with email: {Email}", registerRequest.Email);
-        
         ApplicationUser user = _mapper.Map<ApplicationUser>(registerRequest);
+        user.PasswordHash = _securityService.HashPassword(registerRequest.Password);
 
         return await _usersRepository.CreateUser(user);
     }
