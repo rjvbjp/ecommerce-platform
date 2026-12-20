@@ -40,10 +40,11 @@ public class UsersRepository : IUsersRepository
         return user;
     }
 
-    public async Task<IEnumerable<ApplicationUser>> GetUsers()
+    public async Task<IEnumerable<ApplicationUser>> GetUsers(int pageNumber, int pageSize, string? sortBy, bool isDescending)
     {
-        string query = "SELECT * FROM public.\"Users\"";
-        var users =  await _dbContext.DbConnection.QueryAsync<ApplicationUser>(query);
+        string query = "SELECT * FROM public.\"Users\" ORDER BY " + (sortBy ?? "UserId") + (isDescending ? " DESC" : " ASC") + " LIMIT @PageSize OFFSET @Offset";
+        var parameters = new { PageSize = pageSize, Offset = (pageNumber - 1) * pageSize };
+        var users = await _dbContext.DbConnection.QueryAsync<ApplicationUser>(query, parameters);
         return users;
     }
 

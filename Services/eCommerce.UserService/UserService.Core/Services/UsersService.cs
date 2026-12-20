@@ -42,9 +42,9 @@ public class UsersService : IUsersService
         return await _usersRepository.CreateUser(user);
     }
 
-    public async Task<IEnumerable<UserResponse>> GetUsers()
+    public async Task<IEnumerable<UserResponse>> GetUsers(PagedAndSortedRequest request)
     {
-        IEnumerable<ApplicationUser> users = await _usersRepository.GetUsers();
+        IEnumerable<ApplicationUser> users = await _usersRepository.GetUsers(request.PageNumber, request.PageSize, request.SortBy, request.IsDescending);
         return _mapper.Map<IEnumerable<UserResponse>>(users);
     }
 

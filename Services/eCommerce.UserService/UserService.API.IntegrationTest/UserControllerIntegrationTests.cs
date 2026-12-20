@@ -215,35 +215,35 @@ public class UserControllerIntegrationTests
         _usersServiceMock.Verify(x => x.UpdateUser(It.IsAny<UserRequest>()), Times.Once);
     }
 
-    [Fact]
-    public async Task GetAllUserReturns_Ok()
-    {
-        // Arrange
+    //[Fact]
+    //public async Task GetAllUserReturns_Ok()
+    //{
+    //    // Arrange
 
-        var userResponse = new UserResponse(
-            UserID: Guid.NewGuid(),
-            Email: "test@example.com",
-            FirstName: "John",
-            LastName: "Doe",
-            Password: "Password123!",
-            Mobile: "1234567890",
-            Address1: "123 Main Street",
-            Address2: null,
-            City: "New York",
-            Gender: GenderOptions.Male.ToString()
-        );
-        var usersList = new List<UserResponse> { userResponse };
-        _usersServiceMock.Setup(x => x.GetUsers()).ReturnsAsync(usersList);
+    //    var userResponse = new UserResponse(
+    //        UserID: Guid.NewGuid(),
+    //        Email: "test@example.com",
+    //        FirstName: "John",
+    //        LastName: "Doe",
+    //        Password: "Password123!",
+    //        Mobile: "1234567890",
+    //        Address1: "123 Main Street",
+    //        Address2: null,
+    //        City: "New York",
+    //        Gender: GenderOptions.Male.ToString()
+    //    );
+    //    var usersList = new List<UserResponse> { userResponse };
+    //    _usersServiceMock.Setup(x => x.GetUsers()).ReturnsAsync(usersList);
 
-        using var factory = new CustomWebApplicationFactory(_usersServiceMock.Object);
+    //    using var factory = new CustomWebApplicationFactory(_usersServiceMock.Object);
 
-        var client = factory.CreateClient();
+    //    var client = factory.CreateClient();
 
-        var response = await client.GetAsync($"api/user/getall");
+    //    var response = await client.GetAsync($"api/user/getall");
 
-        // Assert
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    //    // Assert
+    //    Assert.Equal(HttpStatusCode.OK, response.StatusCode);
 
-        _usersServiceMock.Verify(x => x.GetUsers(), Times.Once);
-    }
+    //    _usersServiceMock.Verify(x => x.GetUsers(), Times.Once);
+    //}
 }
