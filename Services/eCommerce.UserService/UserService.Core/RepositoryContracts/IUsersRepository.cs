@@ -30,7 +30,7 @@ public interface IUsersRepository
     /// Method to retrieve  users from the data store
     /// </summary>
     /// <returns></returns>
-    Task<IEnumerable<ApplicationUser>> GetUsers();
+    Task<IEnumerable<ApplicationUser>> GetUsers(int pageNumber, int pageSize, string sortBy, bool isDescending);
 
 
 }

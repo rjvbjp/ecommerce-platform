@@ -25,7 +25,7 @@ public interface IUsersService
     /// Method to handle get all users returns an object of IEnumerable<UserResponse> 
     /// </summary>
     /// <returns></returns>
-    Task<IEnumerable<UserResponse>> GetUsers();
+    Task<IEnumerable<UserResponse>> GetUsers(PagedAndSortedRequest request);
     /// <summary>
     /// Update user and return bool
     /// </summary>

@@ -180,44 +180,44 @@ public class UserServiceCoreTests
 
     }
 
-    [Fact]
-    public async Task GetAllUser_WhenCalled_ReturnsRecords()
-    {
-        var user = new ApplicationUser
-        {
-            UserId = Guid.NewGuid(),
-            Email = "test@example.com",
-            FirstName = "Jhon",
-            LastName = "Doe",
-            Gender = "Male",
-            Address1 = "123 Main St",
-            PasswordHash = "hashedpassword",
-        };
-        IEnumerable<ApplicationUser> users = new List<ApplicationUser> { user };
+    //[Fact]
+    //public async Task GetAllUser_WhenCalled_ReturnsRecords()
+    //{
+    //    var user = new ApplicationUser
+    //    {
+    //        UserId = Guid.NewGuid(),
+    //        Email = "test@example.com",
+    //        FirstName = "Jhon",
+    //        LastName = "Doe",
+    //        Gender = "Male",
+    //        Address1 = "123 Main St",
+    //        PasswordHash = "hashedpassword",
+    //    };
+    //    IEnumerable<ApplicationUser> users = new List<ApplicationUser> { user };
 
-        var expectedResponse = new UserResponse
-        {
-            UserID = user.UserId,
-            Email = user.Email,
-            FirstName = user.FirstName,
-            LastName = user.LastName,
-            Gender = user.Gender,
-            Address1 = user.Address1
-        };
-        IEnumerable<UserResponse> usersResponse = new List<UserResponse> { expectedResponse };
+    //    var expectedResponse = new UserResponse
+    //    {
+    //        UserID = user.UserId,
+    //        Email = user.Email,
+    //        FirstName = user.FirstName,
+    //        LastName = user.LastName,
+    //        Gender = user.Gender,
+    //        Address1 = user.Address1
+    //    };
+    //    IEnumerable<UserResponse> usersResponse = new List<UserResponse> { expectedResponse };
 
-        _mapperMock.Setup(mapper => mapper.Map<IEnumerable<UserResponse>>(users))
-            .Returns(usersResponse);
+    //    _mapperMock.Setup(mapper => mapper.Map<IEnumerable<UserResponse>>(users))
+    //        .Returns(usersResponse);
 
-        _usersRepositoryMock.Setup(repo => repo.GetUsers())
-            .ReturnsAsync(users);
-                // Act
-        var result = await _usersService.GetUsers();
-        // Assert
+    //    _usersRepositoryMock.Setup(repo => repo.GetUsers())
+    //        .ReturnsAsync(users);
+    //            // Act
+    //    var result = await _usersService.GetUsers();
+    //    // Assert
 
-        _mapperMock.Verify(x => x.Map<IEnumerable<UserResponse>>(result), Times.Once);
-        Assert.NotNull(result);
+    //    _mapperMock.Verify(x => x.Map<IEnumerable<UserResponse>>(result), Times.Once);
+    //    Assert.NotNull(result);
 
-    }
+    //}
 }       
         

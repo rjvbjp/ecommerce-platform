@@ -1,3 +1,4 @@
+using BuildingBlock.ExceptionHandling;
 using FluentValidation;
 using FluentValidation.AspNetCore;
 using System.Text.Json.Serialization;
@@ -46,11 +47,15 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
+    app.UseDeveloperExceptionPage();
     app.MapOpenApi();
 }
 app.UseRouting();
 app.UseSwagger(); //Adds endpoint that can serve the swagger.json
 app.UseSwaggerUI(); //Adds swagger UI (interactive page to explore and test API endpoints)
+
+app.UseMiddleware<ExceptionHandlingMiddleware>();
+
 app.UseHttpsRedirection();
 app.UseCors();
 
