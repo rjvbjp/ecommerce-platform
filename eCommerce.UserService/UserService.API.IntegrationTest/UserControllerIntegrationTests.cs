@@ -27,7 +27,7 @@ public class UserControllerIntegrationTests
 
         var client = factory.CreateClient();
         
-        var request = new UserRequest(
+        var request = new UserRequest(Guid.NewGuid(),
             "test@example.com",
             "Password123!",
             "John",
@@ -63,15 +63,16 @@ public class UserControllerIntegrationTests
         var client = factory.CreateClient();
 
         var request = new UserRequest(
-            "test@example.com",
-            "Password123!",
-            "John",
-            "Doe",
-            "1234567890",
-            "123 Main Street",
-            null,
-            "New York",
-            GenderOptions.Male
+            UserId: Guid.NewGuid(),
+            Email: "test@example.com",
+            Password: "Password123!",
+            FirstName: "John",
+            LastName: "Doe",
+            Mobile: "1234567890",
+            Address1: "123 Main Street",
+            Address2: null,
+            City: "New York",
+            Gender: GenderOptions.Male
         );
 
         // Act
@@ -155,7 +156,7 @@ public class UserControllerIntegrationTests
     {
         // Arrange
         var userRequest = new UserRequest(
-           
+            UserId: Guid.NewGuid(),
             Email: "test@example.com",
             FirstName: "John",
             LastName: "Doe",
@@ -187,7 +188,7 @@ public class UserControllerIntegrationTests
     {
         // Arrange
         var userRequest = new UserRequest(
-
+            UserId: Guid.NewGuid(),
             Email: "test@example.com",
             FirstName: "John",
             LastName: "Doe",

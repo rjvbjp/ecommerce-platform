@@ -1,6 +1,7 @@
 ﻿namespace UserService.Core.DTO;
 
-public record UserRequest(string Email,
+public record UserRequest(Guid? UserId,
+                                string Email,
                                 string Password,
                                 string FirstName,
                                 string LastName,
