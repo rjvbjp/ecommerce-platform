@@ -4,6 +4,7 @@ using Moq;
 using UserService.Core.DTO;
 using UserService.Core.Entities;
 using UserService.Core.RepositoryContracts;
+using UserService.Core.ServiceContracts;
 using UserService.Core.Services;
 
 namespace UserService.Core.Test;
@@ -13,6 +14,8 @@ public class UserServiceCoreTests
     private readonly Mock<IUsersRepository> _usersRepositoryMock;
     private readonly Mock<IMapper> _mapperMock;
     private readonly Mock<ILogger<UsersService>> _loggerMock;
+
+    private readonly Mock<ISecurityService> _securityServiceMock;
     private readonly UsersService _usersService;
 
     public UserServiceCoreTests()
@@ -20,7 +23,8 @@ public class UserServiceCoreTests
         _usersRepositoryMock = new Mock<IUsersRepository>();
         _mapperMock = new Mock<IMapper>();
         _loggerMock = new Mock<ILogger<UsersService>>();
-        _usersService = new UsersService(_usersRepositoryMock.Object, _mapperMock.Object, _loggerMock.Object);
+        _securityServiceMock = new Mock<ISecurityService>();
+        _usersService = new UsersService(_usersRepositoryMock.Object, _mapperMock.Object, _securityServiceMock.Object, _loggerMock.Object);
     }
 
     [Fact]
@@ -95,6 +99,7 @@ public class UserServiceCoreTests
         // Arrange
         var userRequest = new UserRequest
         (
+            UserId: Guid.NewGuid(),
             Email : "test@example.com",
             Password : "password",
             FirstName : "John",
@@ -137,6 +142,7 @@ public class UserServiceCoreTests
         // Arrange
         var userRequest = new UserRequest
         (
+            UserId: Guid.NewGuid(),
             Email: "test@example.com",
             Password: "password",
             FirstName: "John",
