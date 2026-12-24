@@ -1,4 +1,5 @@
 using BuildingBlock.ExceptionHandling;
+using BuildingBlock.Logging;
 using FluentValidation;
 using FluentValidation.AspNetCore;
 using System.Text.Json.Serialization;
@@ -14,13 +15,16 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddInfrastructure();
 builder.Services.AddCore();
 
+//serilog configuration
+builder.Services.AddCustomLogging(builder.Configuration);
+
 builder.Services.AddControllers().AddJsonOptions(options => {
     options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
 });
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 
+// auto mapper configuration
 builder.Services.AddAutoMapper(c => c.AddMaps(typeof(ApplicationUserMappingProfile).Assembly));
-
+// fluent validation configuration
 builder.Services.AddValidatorsFromAssemblyContaining<UserRequestValidator>();
 builder.Services.AddFluentValidationAutoValidation();
 
@@ -50,6 +54,9 @@ if (app.Environment.IsDevelopment())
     app.UseDeveloperExceptionPage();
     app.MapOpenApi();
 }
+
+app.UseCustomRequestLogging();
+
 app.UseRouting();
 app.UseSwagger(); //Adds endpoint that can serve the swagger.json
 app.UseSwaggerUI(); //Adds swagger UI (interactive page to explore and test API endpoints)

@@ -19,6 +19,6 @@
     <ProjectReference Include="..\UserService.Infrastructure\UserService.Infrastructure.csproj" />
     <ProjectReference Include="..\..\..\BuildingBlock\BuildingBlock.Contracts\BuildingBlock.Contracts.csproj" />
     <ProjectReference Include="..\..\..\BuildingBlock\BuildingBlock.ExceptionHandling\BuildingBlock.ExceptionHandling.csproj" />
-    
+	<ProjectReference Include="..\..\..\BuildingBlock\BuildingBlock.Logging\BuildingBlock.Logging.csproj" />
   </ItemGroup>
 </Project>
